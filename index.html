@@ -54,7 +54,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
      const badge=document.createElement("span");badge.className="state";badge.textContent=instance.status==="queried"?"STATUS ABGEFRAGT":"FEHLER";top.append(left,badge);wrap.append(top);
      const details=document.createElement("pre");details.className="terminal";details.style.margin="12px 0 0";details.textContent=instance.details||"Keine Statusdetails";wrap.append(details);
      const controls=document.createElement("div");controls.className="controls";
-     ["start","restart","stop"].forEach(action=>{const btn=document.createElement("button");btn.className="btn"+(action==="stop"?" danger":"");btn.textContent=({start:"▶ Start",restart:"↻ Neustart",stop:"■ Stopp"})[action];btn.addEventListener("click",()=>control(instance.name,action,btn));controls.append(btn)});
+     ["start","restart","stop"].forEach(action=>{const btn=document.createElement("button");btn.className="btn"+(action==="stop"?" danger":"");btn.textContent=({start:"▶ Start",restart:"↻ Neustart",stop:"■ Stopp"})[action];btn.addEventListener("click",()=>control(instance.name,action,btn));controls.append(btn)});const logs=document.createElement("button");logs.className="btn";logs.textContent="▤ Logs";logs.addEventListener("click",()=>showLogs(instance.name));controls.append(logs);
      wrap.append(controls);list.append(wrap);
    });
  }
@@ -69,6 +69,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
      if(m.host_total_bytes_visible&&m.host_available_bytes_visible){const used=100-(m.host_available_bytes_visible/m.host_total_bytes_visible*100);$("memBar").style.width=Math.max(0,Math.min(100,used))+"%"}
      showInstances(instances);$("lastRefresh").textContent="Aktualisiert "+new Date().toLocaleTimeString("de-DE");setMessage("Verbindung aktiv.");log("Hostdaten und Instanzstatus aktualisiert.");
    } catch(e){$("connectionValue").textContent="FEHLER";$("connectionValue").style.color="var(--red)";$("connectionSub").textContent=e.message;setMessage(e.message);log("API-Fehler: "+e.message)}
+ }
+ async function showLogs(name) {
+   try{const result=await api("/api/instances/"+encodeURIComponent(name)+"/logs");log(name+" · letzte "+result.tail+" Logzeilen\\n"+(result.logs||"Keine Logs"));setMessage("Logs geladen: "+name)}
+   catch(e){log("Logs fehlgeschlagen: "+e.message);setMessage(e.message)}
  }
  async function control(name,action,button) {
    if(state.busy)return;state.busy=true;button.disabled=true;button.textContent="Bitte warten…";
