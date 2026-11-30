@@ -21,17 +21,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 <div class="grid"><article class="card"><div class="label">Verbindungsstatus</div><div class="value" id="connectionValue">OFFLINE</div><div class="sub" id="connectionSub">API nicht verbunden</div></article><article class="card"><div class="label">CPU-Kerne sichtbar</div><div class="value" id="cpuValue">—</div><div class="sub">Host / Container-Sicht</div></article><article class="card"><div class="label">RAM verfügbar</div><div class="value" id="ramValue">—</div><div class="sub" id="ramSub">Warte auf Hostdaten</div></article></div>
 <div class="head" id="servers"><h3>Serverinstanzen</h3><span class="hint" id="lastRefresh">Noch nicht aktualisiert</span></div>
 <section class="card"><div id="serverList"><div class="muted">Verbinde die API, um deine konfigurierten Instanzen zu laden.</div></div><div class="controls"><button class="btn" id="refreshBtn">↻ Aktualisieren</button><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Repository ↗</a><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions/workflows/falix-control.yml">Falix-Steuerung ↗</a></div></section>
-<div class="head" id="falix"><h3>Falix Cloud Control</h3><span class="hint">Steuerung über GitHub Actions</span></div>
+<div class="head" id="render"><h3>Render Control Plane</h3><span class="hint">Über die verbundene Render-Integration</span></div>
 <section class="card">
   <div class="server">
-    <div class="serverleft"><div class="servericon">☁</div><div><strong>Falix Server-Verwaltung</strong><small>Serverliste, Live-Status, Start-Warteschlange, Timer und Konsole</small></div></div>
-    <span class="state">API-BEREIT</span>
+    <div class="serverleft"><div class="servericon">◈</div><div><strong>zynex-manager-mcp</strong><small>Aktiver Docker-Webdienst · Render Free · Diagnose- und Lesezugriff</small></div></div>
+    <span class="state" style="border-color:#397b68;color:var(--green)">DEPLOY LIVE</span>
   </div>
   <div class="controls">
-    <a class="btn primary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions/workflows/falix-control.yml">Falix Actions öffnen ↗</a>
-    <a class="btn" href="https://client.falixnodes.net/api-docs">Falix API-Dokumentation ↗</a>
+    <a class="btn primary" href="https://dashboard.render.com/web/srv-dbfrnmmi0phs73eeg9n0">Render-Dienst öffnen ↗</a>
+    <a class="btn" href="https://zynex-manager-mcp-44m5.onrender.com/health/details" target="_blank" rel="noopener">Health Check ↗</a>
+    <a class="btn" href="https://github.com/fabianhaslach3-cyber/zynex-manager-mcp">MCP-Repository ↗</a>
   </div>
-  <div class="notice"><strong>Verfügbare Aktionen:</strong> Konto prüfen, Free-Katalog anzeigen, Server auflisten, Details und Status abrufen, Start-Warteschlange und Ablauf-Timer prüfen, Server starten/stoppen/neustarten und Konsolenlogs lesen. Voraussetzung: GitHub Secret <code>FALIX_API_KEY</code>. Der Schlüssel bleibt in GitHub Secrets und wird niemals im Dashboard gespeichert. GitHub Actions ist nur die Steuerung; der Minecraft-Server läuft auf Falix.</div>
+  <div class="notice"><strong>Aktueller Funktionsumfang:</strong> Panel-Verbindung prüfen, Serverstatus und Ressourcen lesen, freigegebene Dateien und Logs einsehen sowie Discord-Ankündigungen veröffentlichen. Minecraft-Konsole, Start/Stopp/Neustart und Dateiänderungen sind in diesem MCP derzeit nicht implementiert. Render hostet die Steuerungs-API, nicht den Minecraft-Spielserver.</div>
 </section>
 <div class="head"><h3>Minecraft-Server erstellen</h3><span class="hint">Neue Instanz auf dem verbundenen Host</span></div>
 <section class="card">
