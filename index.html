@@ -1,58 +1,86 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b18">
-  <title>ZenVox Control Center</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090b18;--panel:#11152a;--line:#272d50;--text:#eef0ff;--muted:#9ba4c7;--purple:#9b7cff;--cyan:#59d8ed;--green:#63d6a1}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#292052 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#12364b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-    .wrap{max-width:1120px;margin:auto;padding:38px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 0 28px #8f76ff55;display:grid;place-items:center;color:#080b18;font-weight:900;font-size:20px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.brand h1{font-size:21px;margin:2px 0 0}.pill{border:1px solid #3b426a;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
-    .hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#171932ed,#111d2bed);box-shadow:0 20px 70px #0005;margin-bottom:20px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:7px 0 12px}.hero p{color:var(--muted);max-width:720px;margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-block;text-decoration:none;padding:10px 15px;border-radius:11px;font-weight:700;font-size:13px;background:linear-gradient(110deg,var(--purple),#6b8eff);color:#090b18}.btn.secondary{background:#1b2340;color:var(--text);border:1px solid #39436c}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:15px 0}.card{background:#11162bee;border:1px solid var(--line);border-radius:17px;padding:20px}.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.value{font-size:27px;font-weight:800;margin:8px 0 2px}.sub{color:var(--muted);font-size:12px}.accent{color:var(--cyan)}.section{font-size:17px;margin:28px 0 12px}.row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #252b48}.row:last-child{border:0}.row strong{font-size:13px}.row span{color:var(--muted);font-size:13px;text-align:right}.status{display:inline-flex;align-items:center;gap:7px;color:var(--green)}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-    .note{border:1px solid #5a4b86;background:#211b39;border-radius:14px;padding:16px;color:#d9d3ff;font-size:13px;margin-top:17px}.footer{color:#70799d;font-size:12px;margin-top:30px}
-    @media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{padding:23px}.row{flex-direction:column;gap:4px}.row span{text-align:left}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18"><title>ZenVox · Server Control</title>
+<style>
+:root{color-scheme:dark;--bg:#080b18;--panel:rgba(17,22,43,.82);--line:#292f55;--text:#f2f3ff;--muted:#929cbd;--purple:#9a78ff;--cyan:#51d9ef;--green:#62e0ad;--red:#ff718c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#302052 0,transparent 36%),radial-gradient(ellipse at 100% 25%,#103b50 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#7784b018 1px,transparent 1px),linear-gradient(90deg,#7784b018 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+.ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;animation:float 13s ease-in-out infinite alternate}.a1{background:#916cff;top:15%;left:-180px}.a2{background:#24cde7;right:-190px;top:48%;animation-delay:-6s}
+@keyframes float{to{transform:translate(90px,55px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 7px #62e0ad12,0 0 18px #62e0ad66}}@keyframes shimmer{to{background-position:200% center}}
+.shell{position:relative;max-width:1280px;margin:auto;padding:28px 26px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:21px;font-weight:950;color:#080b18;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 0 30px #8e73ff55}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:20px;margin:1px 0 0;letter-spacing:.01em}.topright{display:flex;align-items:center;gap:12px}.clock,.tag{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:11px;background:#11162b99}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.card,.hero{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);box-shadow:0 18px 60px #0003}.side{border-radius:20px;padding:18px;height:max-content;position:sticky;top:18px}.side-label{color:#697493;font-size:10px;text-transform:uppercase;letter-spacing:.16em;margin:8px 9px 10px}.nav a{display:flex;gap:10px;align-items:center;color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:11px;margin:4px 0;font-size:12px;transition:.2s}.nav a:hover,.nav a.active{background:#29254a;color:var(--text);box-shadow:inset 2px 0 var(--purple)}.nav b{font-size:15px;color:var(--cyan);width:18px;text-align:center}.sidefoot{border-top:1px solid var(--line);margin-top:20px;padding:15px 8px 2px;color:var(--muted);font-size:11px}.main{min-width:0}.hero{border-radius:22px;padding:27px 28px;margin-bottom:16px;position:relative;overflow:hidden;animation:rise .55s both}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-145px;background:linear-gradient(135deg,#9a78ff55,#51d9ef20);filter:blur(4px)}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.13;margin:8px 0 10px;position:relative;z-index:1}.gradient{background:linear-gradient(90deg,#c7b7ff,var(--cyan),#c7b7ff);background-size:200%;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}.hero p{color:var(--muted);max-width:720px;margin:0;position:relative;z-index:1}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:750;font-size:11px;background:linear-gradient(110deg,var(--purple),#6b8eff);color:#080b18;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #9675ff55}.btn.secondary{background:#1b2340;border-color:#39436c;color:var(--text)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:13px 0}.card{border-radius:17px;padding:18px;animation:rise .6s both}.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.16s}.label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.value{font-size:25px;font-weight:850;margin:7px 0 1px}.sub{font-size:11px;color:var(--muted)}.cyan{color:var(--cyan)}.purple{color:#b7a3ff}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}.sectionhead h3{font-size:15px;margin:0}.hint{font-size:10px;color:var(--muted)}.instance{display:flex;justify-content:space-between;align-items:center;gap:16px}.instance-title{display:flex;align-items:center;gap:12px}.servericon{width:40px;height:40px;border-radius:12px;background:#242144;border:1px solid #494071;display:grid;place-items:center;color:#c5b6ff;font-size:17px}.instance-title strong{display:block;font-size:13px}.instance-title small{color:var(--muted);font-size:11px}.state{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #3b725e;border-radius:999px;color:var(--green);font-size:10px}.state i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}.instance-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.mini{font-size:10px;padding:7px 10px;border-radius:8px;background:#202746;border:1px solid #353f67;color:var(--text);text-decoration:none}.mini:hover{border-color:var(--cyan);color:var(--cyan)}.rows{margin-top:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #252b48;font-size:11px}.row:last-child{border:0}.row span{color:var(--muted);text-align:right}.notice{border:1px solid #51457a;background:#211b39b8;border-radius:14px;padding:14px 16px;color:#d9d3ff;font-size:11px;margin-top:14px}.notice strong{color:#fff}.terminal{background:#080d1b;border:1px solid #262d4c;border-radius:13px;padding:15px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aab5d7;overflow:auto}.terminal .prompt{color:var(--cyan)}.terminal .cmd{color:#c6b5ff}.footer{margin-top:25px;color:#66708e;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:flex;flex-wrap:wrap}.side-label,.sidefoot{display:none}.nav a{padding:8px 10px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{padding:20px 14px 40px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.grid{grid-template-columns:1fr}.hero{padding:22px}.instance{align-items:flex-start;flex-direction:column}.row{align-items:flex-start}.row span{text-align:right}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="top">
-      <div class="brand"><div class="logo">Z</div><div><div class="eyebrow">ZenVox · Operations</div><h1>Control Center</h1></div></div>
-      <div class="pill">GitHub-powered test environment</div>
-    </header>
-    <section class="hero">
-      <div class="eyebrow">System overview</div>
-      <h2>ZenVox Test Lab<br><span class="accent">Ressourcen & Workflows</span></h2>
-      <p>Zentrale Oberfläche für den Testbetrieb des ZenVox-Assistant-Repositories. Starte den Testlauf direkt über GitHub Actions und öffne dort den echten Ausführungsstatus und die Logs.</p>
-      <div class="actions">
-        <a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions/workflows/test-lab.yml">Test Lab öffnen</a>
-        <a class="btn secondary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Repository</a>
-        <a class="btn secondary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions">Alle Workflows</a>
-      </div>
-    </section>
-    <div class="grid">
-      <article class="card"><div class="label">Worker-Anzahl</div><div class="value">2</div><div class="sub">Kurzlebige Docker-Testcontainer</div></article>
-      <article class="card"><div class="label">RAM je Worker</div><div class="value">512 <span class="accent">MiB</span></div><div class="sub">Container-Limit, kein reservierter RAM-Pool</div></article>
-      <article class="card"><div class="label">CPU je Worker</div><div class="value">1.0</div><div class="sub">Maximal ein CPU-Kern pro Worker</div></article>
-    </div>
-    <h3 class="section">Konfigurierte Testressourcen</h3>
-    <section class="card">
-      <div class="row"><strong>Arbeitsspeicher</strong><span>512 MiB pro Container</span></div>
-      <div class="row"><strong>CPU-Limit</strong><span>1.0 CPU pro Container</span></div>
-      <div class="row"><strong>Prozesslimit</strong><span>128 Prozesse pro Container</span></div>
-      <div class="row"><strong>Runner-Monitoring</strong><span>CPU · RAM · freier Speicher</span></div>
-      <div class="row"><strong>Aufräumen</strong><span>Container werden nach dem Test entfernt</span></div>
-    </section>
-    <h3 class="section">Betriebsstatus</h3>
-    <section class="card">
-      <div class="row"><strong>Repository</strong><span class="status"><i class="dot"></i> Verbunden</span></div>
-      <div class="row"><strong>Testworkflow</strong><span>Manuell und bei Push auf main</span></div>
-      <div class="row"><strong>Live-Status und Logs</strong><span>In GitHub Actions einsehbar</span></div>
-      <div class="row"><strong>Dauerbetrieb / 24-7</strong><span>Nicht durch GitHub Actions bereitgestellt</span></div>
-    </section>
-    <div class="note"><strong>Wichtige technische Grenze:</strong> GitHub Actions stellt temporäre Runner für einzelne Workflows bereit. Diese Oberfläche zeigt die festgelegten Testlimits und verlinkt zur Ausführung. Sie reserviert keinen RAM, startet keinen dauerhaft laufenden VPS und zeigt keine erfundenen Live-Messwerte an.</div>
-    <footer class="footer">ZenVox Control Center · Quelle der Laufzeitdaten: jeweiliger GitHub-Actions-Run · Konfiguration: deploy/test-lab.compose.yml</footer>
-  </main>
-</body>
-</html>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">Z</div><div><div class="eyebrow">ZenVox · Operations</div><h1>Server Control Center</h1></div></div>
+ <div class="topright"><span class="tag">GITHUB CONNECTED</span><time class="clock" id="clock">--:--:--</time></div>
+</header>
+<div class="layout">
+<aside class="side">
+ <div class="side-label">Workspace</div><nav class="nav">
+  <a class="active" href="#overview"><b>⌂</b> Übersicht</a>
+  <a href="#instances"><b>▣</b> Serverinstanzen</a>
+  <a href="#resources"><b>◈</b> Ressourcen</a>
+  <a href="#commands"><b>⌘</b> Steuerbefehle</a>
+ </nav>
+ <div class="sidefoot">ZENVOX CONTROL<br><span style="color:#51d9ef">●</span> Dashboard bereit · Live-API nicht verbunden</div>
+</aside>
+<main class="main">
+<section class="hero" id="overview">
+ <div class="eyebrow">Central infrastructure</div>
+ <h2>Deine Server.<br><span class="gradient">Eine zentrale Steuerung.</span></h2>
+ <p>Verwalte konfigurierte ZenVox-Instanzen, prüfe die Testressourcen und öffne die passenden GitHub-Aktionen. Die Oberfläche ist vorbereitet für eine spätere sichere Live-API-Anbindung.</p>
+ <div class="hero-actions">
+  <a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions">GitHub Actions öffnen ↗</a>
+  <a class="btn secondary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Quellcode ansehen</a>
+ </div>
+</section>
+<div class="grid">
+ <article class="card"><div class="label">Registrierte Instanzen</div><div class="value">01</div><div class="sub">In instances.json hinterlegt</div></article>
+ <article class="card"><div class="label">Konfiguriertes Test-RAM</div><div class="value">256 <span class="cyan">MiB</span></div><div class="sub">Server-Core Diagnosecontainer</div></article>
+ <article class="card"><div class="label">CPU-Testlimit</div><div class="value">0.5 <span class="purple">CPU</span></div><div class="sub">Temporärer Diagnosecontainer</div></article>
+</div>
+<div class="sectionhead" id="instances"><h3>Serverinstanzen</h3><span class="hint">Konfigurationsübersicht · kein Live-Status</span></div>
+<section class="card">
+ <div class="instance"><div class="instance-title"><div class="servericon">▣</div><div><strong>zenvox-assistant</strong><small>Docker Compose · docker-compose.yml</small></div></div><span class="state" style="border-color:#596080;color:#c2c8e3"><i style="background:#a4accb;animation:none"></i> STATUS NICHT ABGEFRAGT</span></div>
+ <div class="instance-actions">
+  <a class="mini" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/blob/main/server_core/instances.json">Instanz-Konfiguration</a>
+  <a class="mini" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions">Deployments & Logs ↗</a>
+ </div>
+</section>
+<div class="sectionhead" id="resources"><h3>Ressourcenprofil</h3><span class="hint">Definierte Limits, keine Live-Messung</span></div>
+<section class="card">
+ <div class="rows">
+  <div class="row"><strong>Server-Core RAM</strong><span>256 MiB Container-Limit</span></div>
+  <div class="row"><strong>Server-Core CPU</strong><span>0,5 CPU</span></div>
+  <div class="row"><strong>Prozesslimit</strong><span>64 Prozesse</span></div>
+  <div class="row"><strong>Messwerte</strong><span>RAM · CPU · Root-Speicher</span></div>
+  <div class="row"><strong>Ausführungsumgebung</strong><span>Temporärer GitHub Actions Runner</span></div>
+ </div>
+</section>
+<div class="sectionhead" id="commands"><h3>Server Manager · Befehle</h3><span class="hint">Auf einem Docker-Host im Projektverzeichnis</span></div>
+<section class="card">
+ <div class="terminal">
+  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager list</span></div>
+  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager status zenvox-assistant</span></div>
+  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager start zenvox-assistant</span></div>
+  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager stop zenvox-assistant</span></div>
+  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager restart zenvox-assistant</span></div>
+ </div>
+ <div class="notice"><strong>Steuerung:</strong> Die Befehle sind im Repository implementiert. Diese statische GitHub-Pages-Seite führt sie noch nicht direkt aus. Dafür wird später ein authentifizierter Backend-Dienst auf einem dauerhaft laufenden Host benötigt. GitHub Pages selbst kann keine Docker-Container starten.</div>
+</section>
+<footer class="footer"><span>ZenVox Control Center · v0.2</span><span>GitHub Pages · Animationen mit Reduced-Motion-Unterstützung</span></footer>
+</main>
+</div>
+</div>
+<script>
+(()=>{const el=document.getElementById('clock');const tick=()=>{el.textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())};tick();setInterval(tick,1000)})();
+</script>
+</body></html>
