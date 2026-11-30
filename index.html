@@ -32,7 +32,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
     <button class="btn primary" id="createMinecraftBtn">＋ Server erstellen</button>
   </div>
   <label style="display:flex;align-items:flex-start;gap:9px;margin-top:13px;color:var(--muted);font-size:11px"><input id="mcEula" type="checkbox" style="margin-top:2px"> Ich bestätige, dass ich die <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener" style="color:var(--cyan)">Minecraft-Endbenutzer-Lizenzvereinbarung</a> gelesen habe und ihr zustimme.</label>
-  <div class="notice"><strong>Ressourcenprofile:</strong> 1 GB Heap / 1,5 GB Containerlimit; 2 GB / 2,5 GB; 4 GB / 5 GB. Die tatsächliche Verfügbarkeit hängt vom Host ab. Der Server erhält einen eigenen persistenten Weltordner.</div>
+  <div class="notice"><strong>Ressourcenprofile:</strong> 1 GB Heap / 1,5 GB Containerlimit; 2 GB / 2,5 GB; 4 GB / 5 GB. Vor dem Start prüft die API freien RAM, bereits zugewiesene RAM-/CPU-Limits und belegte Ports. Der Server erhält einen eigenen persistenten Weltordner.</div>
 </section>
 <div class="head" id="resources"><h3>Host-Ressourcen</h3><span class="hint">Echte Messwerte vom Backend</span></div>
 <section class="card"><div class="row"><strong>RAM verfügbar</strong><span id="memAvailable">—</span></div><div class="bar"><i id="memBar"></i></div><div class="row"><strong>RAM gesamt sichtbar</strong><span id="memTotal">—</span></div><div class="row"><strong>Container RAM-Limit</strong><span id="memLimit">—</span></div><div class="row"><strong>CPU-Quota</strong><span id="cpuQuota">—</span></div><div class="row"><strong>Root-Speicher frei</strong><span id="diskFree">—</span></div><div class="row"><strong>System</strong><span id="systemInfo">—</span></div></section>
