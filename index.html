@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b18"><title>ZenVox · Server Control</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b18"><title>ZenVox · Server Control Center</title>
 <style>
 :root{color-scheme:dark;--bg:#080b18;--panel:#11162bea;--line:#292f55;--text:#f2f3ff;--muted:#929cbd;--purple:#9a78ff;--cyan:#51d9ef;--green:#62e0ad;--red:#ff718c}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#302052 0,transparent 36%),radial-gradient(ellipse at 100% 25%,#103b50 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif;overflow-x:hidden}
@@ -21,6 +21,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 <div class="grid"><article class="card"><div class="label">Verbindungsstatus</div><div class="value" id="connectionValue">OFFLINE</div><div class="sub" id="connectionSub">API nicht verbunden</div></article><article class="card"><div class="label">CPU-Kerne sichtbar</div><div class="value" id="cpuValue">—</div><div class="sub">Host / Container-Sicht</div></article><article class="card"><div class="label">RAM verfügbar</div><div class="value" id="ramValue">—</div><div class="sub" id="ramSub">Warte auf Hostdaten</div></article></div>
 <div class="head" id="servers"><h3>Serverinstanzen</h3><span class="hint" id="lastRefresh">Noch nicht aktualisiert</span></div>
 <section class="card"><div id="serverList"><div class="muted">Verbinde die API, um deine konfigurierten Instanzen zu laden.</div></div><div class="controls"><button class="btn" id="refreshBtn">↻ Aktualisieren</button><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Repository ↗</a><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions/workflows/falix-control.yml">Falix-Steuerung ↗</a></div></section>
+<div class="head" id="falix"><h3>Falix Cloud Control</h3><span class="hint">Steuerung über GitHub Actions</span></div>
+<section class="card">
+  <div class="server">
+    <div class="serverleft"><div class="servericon">☁</div><div><strong>Falix Server-Verwaltung</strong><small>Serverliste, Live-Status, Start-Warteschlange, Timer und Konsole</small></div></div>
+    <span class="state">API-BEREIT</span>
+  </div>
+  <div class="controls">
+    <a class="btn primary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions/workflows/falix-control.yml">Falix Actions öffnen ↗</a>
+    <a class="btn" href="https://client.falixnodes.net/api-docs">Falix API-Dokumentation ↗</a>
+  </div>
+  <div class="notice"><strong>Verfügbare Aktionen:</strong> Konto prüfen, Free-Katalog anzeigen, Server auflisten, Details und Status abrufen, Start-Warteschlange und Ablauf-Timer prüfen, Server starten/stoppen/neustarten und Konsolenlogs lesen. Voraussetzung: GitHub Secret <code>FALIX_API_KEY</code>. Der Schlüssel bleibt in GitHub Secrets und wird niemals im Dashboard gespeichert. GitHub Actions ist nur die Steuerung; der Minecraft-Server läuft auf Falix.</div>
+</section>
 <div class="head"><h3>Minecraft-Server erstellen</h3><span class="hint">Neue Instanz auf dem verbundenen Host</span></div>
 <section class="card">
   <div class="form">
