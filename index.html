@@ -21,6 +21,19 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 <div class="grid"><article class="card"><div class="label">Verbindungsstatus</div><div class="value" id="connectionValue">OFFLINE</div><div class="sub" id="connectionSub">API nicht verbunden</div></article><article class="card"><div class="label">CPU-Kerne sichtbar</div><div class="value" id="cpuValue">—</div><div class="sub">Host / Container-Sicht</div></article><article class="card"><div class="label">RAM verfügbar</div><div class="value" id="ramValue">—</div><div class="sub" id="ramSub">Warte auf Hostdaten</div></article></div>
 <div class="head" id="servers"><h3>Serverinstanzen</h3><span class="hint" id="lastRefresh">Noch nicht aktualisiert</span></div>
 <section class="card"><div id="serverList"><div class="muted">Verbinde die API, um deine konfigurierten Instanzen zu laden.</div></div><div class="controls"><button class="btn" id="refreshBtn">↻ Aktualisieren</button><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Repository ↗</a></div></section>
+<div class="head"><h3>Minecraft-Server erstellen</h3><span class="hint">Neue Instanz auf dem verbundenen Host</span></div>
+<section class="card">
+  <div class="form" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <input class="input" id="mcName" placeholder="Servername z. B. survival-01" maxlength="24">
+    <input class="input" id="mcVersion" value="1.21.4" placeholder="Minecraft-Version">
+    <select class="input" id="mcType"><option value="PAPER">Paper</option><option value="VANILLA">Vanilla</option><option value="FABRIC">Fabric</option><option value="PURPUR">Purpur</option></select>
+    <select class="input" id="mcProfile"><option value="1g">1 GB RAM · 1 CPU</option><option value="2g" selected>2 GB RAM · 2 CPU</option><option value="4g">4 GB RAM · 3 CPU</option></select>
+    <input class="input" id="mcPort" type="number" min="25565" max="25650" value="25570" placeholder="Port">
+    <button class="btn primary" id="createMinecraftBtn">＋ Server erstellen</button>
+  </div>
+  <label style="display:flex;align-items:flex-start;gap:9px;margin-top:13px;color:var(--muted);font-size:11px"><input id="mcEula" type="checkbox" style="margin-top:2px"> Ich bestätige, dass ich die <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener" style="color:var(--cyan)">Minecraft-Endbenutzer-Lizenzvereinbarung</a> gelesen habe und ihr zustimme.</label>
+  <div class="notice"><strong>Ressourcenprofile:</strong> 1 GB Heap / 1,5 GB Containerlimit; 2 GB / 2,5 GB; 4 GB / 5 GB. Die tatsächliche Verfügbarkeit hängt vom Host ab. Der Server erhält einen eigenen persistenten Weltordner.</div>
+</section>
 <div class="head" id="resources"><h3>Host-Ressourcen</h3><span class="hint">Echte Messwerte vom Backend</span></div>
 <section class="card"><div class="row"><strong>RAM verfügbar</strong><span id="memAvailable">—</span></div><div class="bar"><i id="memBar"></i></div><div class="row"><strong>RAM gesamt sichtbar</strong><span id="memTotal">—</span></div><div class="row"><strong>Container RAM-Limit</strong><span id="memLimit">—</span></div><div class="row"><strong>CPU-Quota</strong><span id="cpuQuota">—</span></div><div class="row"><strong>Root-Speicher frei</strong><span id="diskFree">—</span></div><div class="row"><strong>System</strong><span id="systemInfo">—</span></div></section>
 <div class="head" id="connection"><h3>API-Verbindung</h3><span class="hint">Token bleibt nur in dieser Browser-Sitzung</span></div>
@@ -50,7 +63,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
      const top=document.createElement("div");top.className="server";
      const left=document.createElement("div");left.className="serverleft";
      const icon=document.createElement("div");icon.className="servericon";icon.textContent="▣";
-     const info=document.createElement("div");const title=document.createElement("strong");title.textContent=instance.name;const desc=document.createElement("small");desc.textContent="Docker Compose · "+instance.project;info.append(title,desc);left.append(icon,info);
+     const info=document.createElement("div");const title=document.createElement("strong");title.textContent=instance.name;const desc=document.createElement("small");desc.textContent=instance.kind==="minecraft"?"Minecraft "+(instance.version||"")+" · "+(instance.server_type||"")+" · "+(instance.ram_heap||"")+" · Port "+(instance.port||"—"):"Docker Compose · "+instance.project;info.append(title,desc);left.append(icon,info);
      const badge=document.createElement("span");badge.className="state";badge.textContent=({running:"● LÄUFT",stopped:"○ GESTOPPT",mixed:"◐ TEILWEISE",empty:"○ KEIN CONTAINER"})[instance.status]||"FEHLER";if(instance.status==="running")badge.style.borderColor="#397b68";if(instance.status==="running")badge.style.color="var(--green)";top.append(left,badge);wrap.append(top);
      (instance.containers||[]).forEach(container=>{const line=document.createElement("div");line.className="row";const name=document.createElement("strong");name.textContent=container.service+" · "+container.name;const state=document.createElement("span");state.textContent=container.state+" "+(container.status_text||"");line.append(name,state);wrap.append(line)});
      const details=document.createElement("pre");details.className="terminal";details.style.margin="12px 0 0";details.textContent=instance.details||"Keine Statusdetails";wrap.append(details);
@@ -81,6 +94,28 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
    catch(e){log("Aktion fehlgeschlagen: "+e.message);setMessage(e.message)}
    finally{state.busy=false;button.disabled=false;button.textContent=({start:"▶ Start",restart:"↻ Neustart",stop:"■ Stopp"})[action]}
  }
+ async function createMinecraftServer() {
+   if(state.busy)return;
+   if(!state.token||!state.base){setMessage("Zuerst die API verbinden.");return}
+   if(!$("mcEula").checked){setMessage("Bitte die Minecraft-EULA bestätigen.");return}
+   const payload={
+     name:$("mcName").value.trim(),
+     version:$("mcVersion").value.trim(),
+     server_type:$("mcType").value,
+     profile:$("mcProfile").value,
+     port:Number($("mcPort").value),
+     eula_accepted:true
+   };
+   const button=$("createMinecraftBtn");button.disabled=true;button.textContent="Erstelle Server…";state.busy=true;
+   try{
+     const result=await api("/api/minecraft/servers",{method:"POST",body:JSON.stringify(payload)});
+     log("Minecraft-Server erstellt: "+JSON.stringify(result.server));
+     setMessage("Server wurde angelegt. Docker lädt das Server-Image und startet ihn.");
+     await refresh();
+   }catch(e){log("Minecraft-Erstellung fehlgeschlagen: "+e.message);setMessage(e.message)}
+   finally{state.busy=false;button.disabled=false;button.textContent="＋ Server erstellen"}
+ }
+ $("createMinecraftBtn").addEventListener("click",createMinecraftServer);
  $("connectBtn").addEventListener("click",async()=>{
    const base=$("apiUrl").value.trim().replace(/\/$/,""),token=$("apiToken").value.trim();
    if(!/^https:\/\//i.test(base)){setMessage("Bitte eine HTTPS-API-Adresse eintragen.");return}
