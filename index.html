@@ -1,86 +1,92 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b18"><title>ZenVox · Server Control</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b18"><title>ZenVox · Server Control</title>
 <style>
-:root{color-scheme:dark;--bg:#080b18;--panel:rgba(17,22,43,.82);--line:#292f55;--text:#f2f3ff;--muted:#929cbd;--purple:#9a78ff;--cyan:#51d9ef;--green:#62e0ad;--red:#ff718c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#302052 0,transparent 36%),radial-gradient(ellipse at 100% 25%,#103b50 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#7784b018 1px,transparent 1px),linear-gradient(90deg,#7784b018 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
-.ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;animation:float 13s ease-in-out infinite alternate}.a1{background:#916cff;top:15%;left:-180px}.a2{background:#24cde7;right:-190px;top:48%;animation-delay:-6s}
-@keyframes float{to{transform:translate(90px,55px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 7px #62e0ad12,0 0 18px #62e0ad66}}@keyframes shimmer{to{background-position:200% center}}
-.shell{position:relative;max-width:1280px;margin:auto;padding:28px 26px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:21px;font-weight:950;color:#080b18;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 0 30px #8e73ff55}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:20px;margin:1px 0 0;letter-spacing:.01em}.topright{display:flex;align-items:center;gap:12px}.clock,.tag{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:11px;background:#11162b99}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.card,.hero{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);box-shadow:0 18px 60px #0003}.side{border-radius:20px;padding:18px;height:max-content;position:sticky;top:18px}.side-label{color:#697493;font-size:10px;text-transform:uppercase;letter-spacing:.16em;margin:8px 9px 10px}.nav a{display:flex;gap:10px;align-items:center;color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:11px;margin:4px 0;font-size:12px;transition:.2s}.nav a:hover,.nav a.active{background:#29254a;color:var(--text);box-shadow:inset 2px 0 var(--purple)}.nav b{font-size:15px;color:var(--cyan);width:18px;text-align:center}.sidefoot{border-top:1px solid var(--line);margin-top:20px;padding:15px 8px 2px;color:var(--muted);font-size:11px}.main{min-width:0}.hero{border-radius:22px;padding:27px 28px;margin-bottom:16px;position:relative;overflow:hidden;animation:rise .55s both}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-145px;background:linear-gradient(135deg,#9a78ff55,#51d9ef20);filter:blur(4px)}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.13;margin:8px 0 10px;position:relative;z-index:1}.gradient{background:linear-gradient(90deg,#c7b7ff,var(--cyan),#c7b7ff);background-size:200%;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}.hero p{color:var(--muted);max-width:720px;margin:0;position:relative;z-index:1}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:750;font-size:11px;background:linear-gradient(110deg,var(--purple),#6b8eff);color:#080b18;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #9675ff55}.btn.secondary{background:#1b2340;border-color:#39436c;color:var(--text)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:13px 0}.card{border-radius:17px;padding:18px;animation:rise .6s both}.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.16s}.label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.value{font-size:25px;font-weight:850;margin:7px 0 1px}.sub{font-size:11px;color:var(--muted)}.cyan{color:var(--cyan)}.purple{color:#b7a3ff}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}.sectionhead h3{font-size:15px;margin:0}.hint{font-size:10px;color:var(--muted)}.instance{display:flex;justify-content:space-between;align-items:center;gap:16px}.instance-title{display:flex;align-items:center;gap:12px}.servericon{width:40px;height:40px;border-radius:12px;background:#242144;border:1px solid #494071;display:grid;place-items:center;color:#c5b6ff;font-size:17px}.instance-title strong{display:block;font-size:13px}.instance-title small{color:var(--muted);font-size:11px}.state{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #3b725e;border-radius:999px;color:var(--green);font-size:10px}.state i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}.instance-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.mini{font-size:10px;padding:7px 10px;border-radius:8px;background:#202746;border:1px solid #353f67;color:var(--text);text-decoration:none}.mini:hover{border-color:var(--cyan);color:var(--cyan)}.rows{margin-top:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #252b48;font-size:11px}.row:last-child{border:0}.row span{color:var(--muted);text-align:right}.notice{border:1px solid #51457a;background:#211b39b8;border-radius:14px;padding:14px 16px;color:#d9d3ff;font-size:11px;margin-top:14px}.notice strong{color:#fff}.terminal{background:#080d1b;border:1px solid #262d4c;border-radius:13px;padding:15px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aab5d7;overflow:auto}.terminal .prompt{color:var(--cyan)}.terminal .cmd{color:#c6b5ff}.footer{margin-top:25px;color:#66708e;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:flex;flex-wrap:wrap}.side-label,.sidefoot{display:none}.nav a{padding:8px 10px}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.shell{padding:20px 14px 40px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.grid{grid-template-columns:1fr}.hero{padding:22px}.instance{align-items:flex-start;flex-direction:column}.row{align-items:flex-start}.row span{text-align:right}}
+:root{color-scheme:dark;--bg:#080b18;--panel:#11162bea;--line:#292f55;--text:#f2f3ff;--muted:#929cbd;--purple:#9a78ff;--cyan:#51d9ef;--green:#62e0ad;--red:#ff718c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#302052 0,transparent 36%),radial-gradient(ellipse at 100% 25%,#103b50 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#7784b018 1px,transparent 1px),linear-gradient(90deg,#7784b018 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent 82%)}
+.glow{position:fixed;width:350px;height:350px;border-radius:50%;filter:blur(100px);opacity:.17;pointer-events:none;animation:float 13s ease-in-out infinite alternate}.g1{background:#916cff;top:10%;left:-190px}.g2{background:#24cde7;right:-190px;top:45%;animation-delay:-6s}
+@keyframes float{to{transform:translate(80px,50px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 7px #62e0ad12,0 0 18px #62e0ad66}}@keyframes shimmer{to{background-position:200% center}}
+.shell{position:relative;max-width:1280px;margin:auto;padding:26px 24px 54px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:21px;font-weight:950;color:#080b18;background:linear-gradient(135deg,var(--purple),var(--cyan));box-shadow:0 0 30px #8e73ff55}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:20px;margin:1px 0}.clock,.tag{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:11px;background:#11162b99}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px}.side,.card,.hero{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);box-shadow:0 18px 60px #0003}.side{border-radius:19px;padding:17px;height:max-content;position:sticky;top:18px}.side small{color:#697493;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:8px}.nav a{display:block;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;margin:4px 0;font-size:12px;transition:.2s}.nav a:hover,.nav a.active{background:#29254a;color:var(--text);box-shadow:inset 2px 0 var(--purple)}.sidefoot{border-top:1px solid var(--line);margin-top:17px;padding:13px 8px 0;color:var(--muted);font-size:10px}
+.main{min-width:0}.hero{border-radius:21px;padding:26px 27px;margin-bottom:14px;position:relative;overflow:hidden;animation:rise .5s both}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-80px;top:-145px;background:linear-gradient(135deg,#9a78ff55,#51d9ef20);filter:blur(4px)}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.13;margin:8px 0 10px;position:relative;z-index:1}.gradient{background:linear-gradient(90deg,#c7b7ff,var(--cyan),#c7b7ff);background-size:200%;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}.hero p{color:var(--muted);max-width:740px;margin:0;position:relative;z-index:1}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.card{border-radius:16px;padding:17px;animation:rise .6s both}.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.16s}.label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.value{font-size:25px;font-weight:850;margin:7px 0 1px}.sub{font-size:11px;color:var(--muted)}.cyan{color:var(--cyan)}.purple{color:#b7a3ff}.head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 9px}.head h3{font-size:15px;margin:0}.hint{font-size:10px;color:var(--muted)}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #252b48;font-size:11px}.row:last-child{border:0}.row span{color:var(--muted);text-align:right}.server{display:flex;justify-content:space-between;align-items:center;gap:14px}.serverleft{display:flex;align-items:center;gap:12px}.servericon{width:40px;height:40px;border-radius:12px;background:#242144;border:1px solid #494071;display:grid;place-items:center;color:#c5b6ff;font-size:17px}.server strong{display:block;font-size:13px}.server small{color:var(--muted);font-size:11px}.state{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #596080;border-radius:999px;color:#c2c8e3;font-size:10px;white-space:nowrap}.state i{width:7px;height:7px;border-radius:50%;background:#a4accb}.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.btn{cursor:pointer;border:1px solid #39436c;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:750;background:#202746;color:var(--text);transition:.2s}.btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}.btn.primary{border:0;background:linear-gradient(110deg,var(--purple),#6b8eff);color:#090b18}.btn.danger{border-color:#714050;color:#ff9bad}.btn:disabled{opacity:.45;cursor:wait;transform:none}.form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}.input{width:100%;border:1px solid #343d65;background:#0b1021;color:var(--text);padding:11px 12px;border-radius:9px;outline:none;font-size:12px}.input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9a78ff20}.notice{border:1px solid #51457a;background:#211b39b8;border-radius:13px;padding:13px 15px;color:#d9d3ff;font-size:11px;margin-top:12px}.notice strong{color:#fff}.terminal{background:#080d1b;border:1px solid #262d4c;border-radius:12px;padding:13px;font:11px/1.8 ui-monospace,Consolas,monospace;color:#aab5d7;white-space:pre-wrap;min-height:52px;overflow:auto}.prompt{color:var(--cyan)}.muted{color:var(--muted)}.bar{height:6px;background:#252b48;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:99px;transition:width .5s}.footer{margin-top:24px;color:#66708e;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:flex;flex-wrap:wrap}.side small,.sidefoot{display:none}.nav a{padding:8px 10px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{padding:18px 13px 35px}.top{align-items:flex-start}.top .tag{display:none}.grid{grid-template-columns:1fr}.hero{padding:21px}.server{align-items:flex-start;flex-direction:column}.row{align-items:flex-start}.row span{text-align:right}.form{grid-template-columns:1fr}.head{align-items:flex-start;gap:8px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="ambient a1"></div><div class="ambient a2"></div>
-<div class="shell">
-<header class="top">
- <div class="brand"><div class="logo">Z</div><div><div class="eyebrow">ZenVox · Operations</div><h1>Server Control Center</h1></div></div>
- <div class="topright"><span class="tag">GITHUB CONNECTED</span><time class="clock" id="clock">--:--:--</time></div>
-</header>
-<div class="layout">
-<aside class="side">
- <div class="side-label">Workspace</div><nav class="nav">
-  <a class="active" href="#overview"><b>⌂</b> Übersicht</a>
-  <a href="#instances"><b>▣</b> Serverinstanzen</a>
-  <a href="#resources"><b>◈</b> Ressourcen</a>
-  <a href="#commands"><b>⌘</b> Steuerbefehle</a>
- </nav>
- <div class="sidefoot">ZENVOX CONTROL<br><span style="color:#51d9ef">●</span> Dashboard bereit · Live-API nicht verbunden</div>
-</aside>
+</style></head>
+<body><div class="glow g1"></div><div class="glow g2"></div><div class="shell">
+<header class="top"><div class="brand"><div class="logo">Z</div><div><div class="eyebrow">ZenVox · Operations</div><h1>Server Control Center</h1></div></div><div style="display:flex;gap:10px;align-items:center"><span class="tag">SECURE CONTROL</span><time class="clock" id="clock">--:--:--</time></div></header>
+<div class="layout"><aside class="side"><small>Workspace</small><nav class="nav"><a class="active" href="#overview">⌂　 Übersicht</a><a href="#servers">▣　 Server</a><a href="#resources">◈　 Ressourcen</a><a href="#connection">⌘　 Verbindung</a></nav><div class="sidefoot">ZENVOX CONTROL<br><span style="color:var(--cyan)">●</span> Panel bereit</div></aside>
 <main class="main">
-<section class="hero" id="overview">
- <div class="eyebrow">Central infrastructure</div>
- <h2>Deine Server.<br><span class="gradient">Eine zentrale Steuerung.</span></h2>
- <p>Verwalte konfigurierte ZenVox-Instanzen, prüfe die Testressourcen und öffne die passenden GitHub-Aktionen. Die Oberfläche ist vorbereitet für eine spätere sichere Live-API-Anbindung.</p>
- <div class="hero-actions">
-  <a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions">GitHub Actions öffnen ↗</a>
-  <a class="btn secondary" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Quellcode ansehen</a>
- </div>
-</section>
-<div class="grid">
- <article class="card"><div class="label">Registrierte Instanzen</div><div class="value">01</div><div class="sub">In instances.json hinterlegt</div></article>
- <article class="card"><div class="label">Konfiguriertes Test-RAM</div><div class="value">256 <span class="cyan">MiB</span></div><div class="sub">Server-Core Diagnosecontainer</div></article>
- <article class="card"><div class="label">CPU-Testlimit</div><div class="value">0.5 <span class="purple">CPU</span></div><div class="sub">Temporärer Diagnosecontainer</div></article>
-</div>
-<div class="sectionhead" id="instances"><h3>Serverinstanzen</h3><span class="hint">Konfigurationsübersicht · kein Live-Status</span></div>
-<section class="card">
- <div class="instance"><div class="instance-title"><div class="servericon">▣</div><div><strong>zenvox-assistant</strong><small>Docker Compose · docker-compose.yml</small></div></div><span class="state" style="border-color:#596080;color:#c2c8e3"><i style="background:#a4accb;animation:none"></i> STATUS NICHT ABGEFRAGT</span></div>
- <div class="instance-actions">
-  <a class="mini" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/blob/main/server_core/instances.json">Instanz-Konfiguration</a>
-  <a class="mini" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant/actions">Deployments & Logs ↗</a>
- </div>
-</section>
-<div class="sectionhead" id="resources"><h3>Ressourcenprofil</h3><span class="hint">Definierte Limits, keine Live-Messung</span></div>
-<section class="card">
- <div class="rows">
-  <div class="row"><strong>Server-Core RAM</strong><span>256 MiB Container-Limit</span></div>
-  <div class="row"><strong>Server-Core CPU</strong><span>0,5 CPU</span></div>
-  <div class="row"><strong>Prozesslimit</strong><span>64 Prozesse</span></div>
-  <div class="row"><strong>Messwerte</strong><span>RAM · CPU · Root-Speicher</span></div>
-  <div class="row"><strong>Ausführungsumgebung</strong><span>Temporärer GitHub Actions Runner</span></div>
- </div>
-</section>
-<div class="sectionhead" id="commands"><h3>Server Manager · Befehle</h3><span class="hint">Auf einem Docker-Host im Projektverzeichnis</span></div>
-<section class="card">
- <div class="terminal">
-  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager list</span></div>
-  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager status zenvox-assistant</span></div>
-  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager start zenvox-assistant</span></div>
-  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager stop zenvox-assistant</span></div>
-  <div><span class="prompt">$</span> <span class="cmd">python -m server_core.manager restart zenvox-assistant</span></div>
- </div>
- <div class="notice"><strong>Steuerung:</strong> Die Befehle sind im Repository implementiert. Diese statische GitHub-Pages-Seite führt sie noch nicht direkt aus. Dafür wird später ein authentifizierter Backend-Dienst auf einem dauerhaft laufenden Host benötigt. GitHub Pages selbst kann keine Docker-Container starten.</div>
-</section>
-<footer class="footer"><span>ZenVox Control Center · v0.2</span><span>GitHub Pages · Animationen mit Reduced-Motion-Unterstützung</span></footer>
-</main>
-</div>
-</div>
+<section class="hero" id="overview"><div class="eyebrow">Central infrastructure</div><h2>Deine Server.<br><span class="gradient">Eine zentrale Steuerung.</span></h2><p>Server verwalten, Ressourcen überwachen und Aktionen direkt ausführen. Verbinde die geschützte ZenVox Control API deines Hosts.</p></section>
+<div class="grid"><article class="card"><div class="label">Verbindungsstatus</div><div class="value" id="connectionValue">OFFLINE</div><div class="sub" id="connectionSub">API nicht verbunden</div></article><article class="card"><div class="label">CPU-Kerne sichtbar</div><div class="value" id="cpuValue">—</div><div class="sub">Host / Container-Sicht</div></article><article class="card"><div class="label">RAM verfügbar</div><div class="value" id="ramValue">—</div><div class="sub" id="ramSub">Warte auf Hostdaten</div></article></div>
+<div class="head" id="servers"><h3>Serverinstanzen</h3><span class="hint" id="lastRefresh">Noch nicht aktualisiert</span></div>
+<section class="card"><div id="serverList"><div class="muted">Verbinde die API, um deine konfigurierten Instanzen zu laden.</div></div><div class="controls"><button class="btn" id="refreshBtn">↻ Aktualisieren</button><a class="btn" href="https://github.com/fabianhaslach3-cyber/zenvox-assistant">Repository ↗</a></div></section>
+<div class="head" id="resources"><h3>Host-Ressourcen</h3><span class="hint">Echte Messwerte vom Backend</span></div>
+<section class="card"><div class="row"><strong>RAM verfügbar</strong><span id="memAvailable">—</span></div><div class="bar"><i id="memBar"></i></div><div class="row"><strong>RAM gesamt sichtbar</strong><span id="memTotal">—</span></div><div class="row"><strong>Container RAM-Limit</strong><span id="memLimit">—</span></div><div class="row"><strong>CPU-Quota</strong><span id="cpuQuota">—</span></div><div class="row"><strong>Root-Speicher frei</strong><span id="diskFree">—</span></div><div class="row"><strong>System</strong><span id="systemInfo">—</span></div></section>
+<div class="head" id="connection"><h3>API-Verbindung</h3><span class="hint">Token bleibt nur in dieser Browser-Sitzung</span></div>
+<section class="card"><div class="form"><input class="input" id="apiUrl" placeholder="https://panel.deine-domain.de" autocomplete="url"><input class="input" id="apiToken" placeholder="Panel-Zugriffstoken" type="password" autocomplete="off"><button class="btn primary" id="connectBtn">Verbinden</button></div><div class="controls"><button class="btn" id="disconnectBtn">Token löschen</button><span class="hint" id="message" aria-live="polite">Noch keine API-Verbindung eingerichtet.</span></div><div class="notice"><strong>Einrichtung:</strong> Backend auf dem Docker-Host installieren, per HTTPS erreichbar machen und das Zugriffstoken aus deiner geschützten Server-Konfiguration hier eintragen. Die API akzeptiert nur konfigurierte Serverinstanzen. Niemals Token in GitHub-Dateien eintragen.</div></section>
+<div class="head"><h3>Aktionsprotokoll</h3><span class="hint">Antworten der API</span></div><section class="card"><div class="terminal" id="log"><span class="prompt">zenvox@control</span> — Panel geladen. Warte auf Verbindung.</div></section>
+<footer class="footer"><span>ZenVox Control Center · v1.0</span><span>Animated UI · Reduced Motion unterstützt</span></footer>
+</main></div></div>
 <script>
-(()=>{const el=document.getElementById('clock');const tick=()=>{el.textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())};tick();setInterval(tick,1000)})();
-</script>
-</body></html>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const state={base:"",token:"",busy:false};
+ const fmt=n=>n==null?"—":(n/1024/1024/1024).toFixed(2)+" GB";
+ const log=s=>{$("log").textContent=new Date().toLocaleTimeString("de-DE")+" · "+String(s).slice(0,4000)};
+ const setMessage=s=>$("message").textContent=s;
+ const headers=()=>({"Authorization":"Bearer "+state.token,"Content-Type":"application/json"});
+ async function api(path,options={}) {
+   const response=await fetch(state.base.replace(/\/$/,"")+path,{...options,headers:headers()});
+   const data=await response.json().catch(()=>({detail:"Ungültige API-Antwort"}));
+   if(!response.ok)throw new Error(data.detail||"HTTP "+response.status);
+   return data;
+ }
+ function showInstances(data) {
+   const list=$("serverList");list.replaceChildren();
+   if(!data.instances?.length){list.textContent="Keine Serverinstanzen konfiguriert.";return}
+   data.instances.forEach(instance=>{
+     const wrap=document.createElement("div");wrap.style.padding="4px 0 15px";wrap.style.borderBottom="1px solid #252b48";
+     const top=document.createElement("div");top.className="server";
+     const left=document.createElement("div");left.className="serverleft";
+     const icon=document.createElement("div");icon.className="servericon";icon.textContent="▣";
+     const info=document.createElement("div");const title=document.createElement("strong");title.textContent=instance.name;const desc=document.createElement("small");desc.textContent="Docker Compose · "+instance.project;info.append(title,desc);left.append(icon,info);
+     const badge=document.createElement("span");badge.className="state";badge.textContent=instance.status==="queried"?"STATUS ABGEFRAGT":"FEHLER";top.append(left,badge);wrap.append(top);
+     const details=document.createElement("pre");details.className="terminal";details.style.margin="12px 0 0";details.textContent=instance.details||"Keine Statusdetails";wrap.append(details);
+     const controls=document.createElement("div");controls.className="controls";
+     ["start","restart","stop"].forEach(action=>{const btn=document.createElement("button");btn.className="btn"+(action==="stop"?" danger":"");btn.textContent=({start:"▶ Start",restart:"↻ Neustart",stop:"■ Stopp"})[action];btn.addEventListener("click",()=>control(instance.name,action,btn));controls.append(btn)});
+     wrap.append(controls);list.append(wrap);
+   });
+ }
+ async function refresh() {
+   if(!state.token||!state.base)return;
+   try {
+     const [resources,instances]=await Promise.all([api("/api/resources"),api("/api/instances")]);
+     const m=resources.memory||{},c=resources.cpu||{},s=resources.storage||{};
+     $("connectionValue").textContent="ONLINE";$("connectionValue").style.color="var(--green)";$("connectionSub").textContent="API erfolgreich authentifiziert";
+     $("cpuValue").textContent=c.logical_cores_visible??"—";$("ramValue").textContent=fmt(m.host_available_bytes_visible);$("ramSub").textContent="Verfügbarer Speicher";
+     $("memAvailable").textContent=fmt(m.host_available_bytes_visible);$("memTotal").textContent=fmt(m.host_total_bytes_visible);$("memLimit").textContent=fmt(m.container_limit_bytes);$("cpuQuota").textContent=c.cgroup_quota_cores==null?"Nicht begrenzt / unbekannt":c.cgroup_quota_cores+" CPU";$("diskFree").textContent=fmt(s.root_free_bytes);$("systemInfo").textContent=(resources.runtime?.hostname||"Host")+" · "+(resources.runtime?.platform||"");
+     if(m.host_total_bytes_visible&&m.host_available_bytes_visible){const used=100-(m.host_available_bytes_visible/m.host_total_bytes_visible*100);$("memBar").style.width=Math.max(0,Math.min(100,used))+"%"}
+     showInstances(instances);$("lastRefresh").textContent="Aktualisiert "+new Date().toLocaleTimeString("de-DE");setMessage("Verbindung aktiv.");log("Hostdaten und Instanzstatus aktualisiert.");
+   } catch(e){$("connectionValue").textContent="FEHLER";$("connectionValue").style.color="var(--red)";$("connectionSub").textContent=e.message;setMessage(e.message);log("API-Fehler: "+e.message)}
+ }
+ async function control(name,action,button) {
+   if(state.busy)return;state.busy=true;button.disabled=true;button.textContent="Bitte warten…";
+   try{const result=await api("/api/instances/"+encodeURIComponent(name)+"/"+action,{method:"POST"});log(name+" · "+action+" · "+(result.output||"OK"));setMessage("Aktion ausgeführt: "+action);await refresh()}
+   catch(e){log("Aktion fehlgeschlagen: "+e.message);setMessage(e.message)}
+   finally{state.busy=false;button.disabled=false;button.textContent=({start:"▶ Start",restart:"↻ Neustart",stop:"■ Stopp"})[action]}
+ }
+ $("connectBtn").addEventListener("click",async()=>{
+   const base=$("apiUrl").value.trim().replace(/\/$/,""),token=$("apiToken").value.trim();
+   if(!/^https:\/\//i.test(base)){setMessage("Bitte eine HTTPS-API-Adresse eintragen.");return}
+   if(token.length<32){setMessage("Das Zugriffstoken muss mindestens 32 Zeichen haben.");return}
+   state.base=base;state.token=token;sessionStorage.setItem("zenvox_api_base",base);sessionStorage.setItem("zenvox_api_token",token);await refresh();
+ });
+ $("disconnectBtn").addEventListener("click",()=>{state.base="";state.token="";sessionStorage.removeItem("zenvox_api_base");sessionStorage.removeItem("zenvox_api_token");$("apiToken").value="";$("connectionValue").textContent="OFFLINE";$("connectionValue").style.color="var(--text)";$("connectionSub").textContent="Token gelöscht";setMessage("Verbindung getrennt.");log("Sitzungstoken gelöscht.")});
+ $("refreshBtn").addEventListener("click",refresh);
+ $("apiUrl").value=sessionStorage.getItem("zenvox_api_base")||"";
+ state.base=sessionStorage.getItem("zenvox_api_base")||"";state.token=sessionStorage.getItem("zenvox_api_token")||"";
+ if(state.token)refresh();
+ const tick=()=>{$("clock").textContent=new Date().toLocaleTimeString("de-DE")};tick();setInterval(tick,1000);setInterval(()=>{if(state.token)refresh()},15000);
+})();
+</script></body></html>
